@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Derma Assistant - multi-agent skin-disease triage & referral for all skin diseases. Not a diagnosis." />
+  <title>Derma Assistant · Skin triage, sourced care</title>
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="navbar" id="navbar">
+    <a class="brand" href="#top" aria-label="Derma Assistant home">
+      <span class="brand-mark" aria-hidden="true">🩺</span>
+      <span class="brand-name">Derma <strong>Assistant</strong></span>
+    </a>
+    <div class="nav-links">
+      <a href="#analyze">Check</a>
+      <a href="#results">Results</a>
+      <a href="#guidelines">Guidelines</a>
+      <a href="#limits">Safety</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-button" id="langToggle" title="Switch language" aria-label="Switch language">EN · العربية</button>
+      <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <span class="pill" data-i18n="pill">AI triage · not diagnosis · cited evidence</span>
+      <h1 data-i18n-html="heroTitle">Gentle, careful checks for <em>every kind of skin.</em></h1>
+      <p class="hero-sub" data-i18n-html="heroSub">
+        Derma Assistant reads a photo and symptoms, estimates urgency, lists top-3
+        <strong>possible</strong> conditions, finds the right dermatologist, shows
+        doctor-recorded treatments, and builds a printable Care Summary -
+        <strong>for all skin diseases, not just eczema.</strong>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#analyze" data-i18n="startCheck">Start a check</a>
+        <a class="btn btn-ghost" href="#guidelines" data-i18n="askGuidelines">Ask guidelines</a>
+      </div>
+      <ul class="trust-row">
+        <li>🔍 Top-3 + confidence</li>
+        <li>🚦 Routine · Soon · Urgent</li>
+        <li>📚 Source-cited</li>
+        <li>📄 Care Summary PDF</li>
+        <li>🌍 Arabic + English</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="result-card float">
+        <div class="result-card-head">
+          <span class="dot dot-urgent"></span> Urgency · <strong>Routine</strong>
+        </div>
+        <div class="mini-condition"><span>Contact Dermatitis</span><span class="conf">74%</span></div>
+        <div class="bar"><i style="width:74%"></i></div>
+        <div class="mini-condition"><span>Eczema</span><span class="conf">14%</span></div>
+        <div class="bar"><i style="width:14%"></i></div>
+        <div class="mini-condition"><span>Scabies</span><span class="conf">5%</span></div>
+        <div class="bar"><i style="width:5%"></i></div>
+        <div class="result-footer">Possible - not confirmed · Consult a clinician</div>
+      </div>
+      <div class="result-card result-card-2">
+        <div class="result-card-head"><span class="dot dot-soon"></span> Image quality · <strong>Good</strong></div>
+        <p class="mini-text">Lighting ✓ · Focus ✓ · Size ✓</p>
+      </div>
+      <span class="sparkle s1"></span><span class="sparkle s2"></span><span class="sparkle s3"></span>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section disclaimer-section" id="limits">
+      <div class="notice notice-safety">
+        <span class="notice-icon" aria-hidden="true">⚠️</span>
+        <div>
+          <strong data-i18n="safetyTitle">Safety boundaries</strong>
+          <p data-i18n="safetyText">
+            Derma Assistant is a research/educational triage prototype. It never gives a
+            definitive diagnosis, never invents drug names or doses, and treatment or
+            educational claims carry sources when available. Confirm anything consequential
+            with a qualified clinician. Consent is required before uploading images; images
+            are processed transiently and not persisted. Results are stored only when you
+            consent. No real patient images on shared deployments.
+          </p>
+          <p class="emergency-line" data-i18n="emergencyLine">
+            🚨 Emergency warning signs? Go to the nearest emergency department now.
+            Breathing difficulty, throat swelling, spreading infection, unstoppable
+            bleeding, rapidly changing lesions, fever with a spreading rash - seek help.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="analyze">
+      <div class="section-heading">
+        <span class="kicker" data-i18n="kickerCheck">Care Summary</span>
+        <h2 data-i18n="checkTitle">Tell us what you see</h2>
+        <p data-i18n="checkSub">Add a photo (optional), symptoms, and location. Short answers sharpen triage.</p>
+      </div>
+
+      <div class="layout-2">
+        <form id="analyze-form" class="card form-card" novalidate>
+          <div class="field field-wide">
+            <label id="dropzone" class="dropzone" for="image">
+              <input type="file" id="image" name="image" accept="image/jpeg,image/png,image/jpg" />
+              <span class="dropzone-inner" id="dropzoneInner">
+                <span class="dropzone-icon" aria-hidden="true">📸</span>
+                <strong>Drop a skin photo, or click to choose</strong>
+                <small>JPG · JPEG · PNG · up to 5 MB · good lighting &amp; focus</small>
+              </span>
+              <img id="imagePreview" class="image-preview" alt="Uploaded skin photo preview" hidden />
+            </label>
+            <button type="button" class="btn-text" id="clearImage" hidden>Remove photo</button>
+          </div>
+
+          <div class="field field-wide">
+            <label for="symptoms">Symptoms &amp; what happened</label>
+            <textarea id="symptoms" name="symptoms" rows="4"
+              placeholder="e.g. itchy rash after new detergent; shape/colour change on a mole; dry flaky patches..."></textarea>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="duration">Duration</label>
+              <input id="duration" name="duration" placeholder="3 days / 2 weeks" />
+            </div>
+            <div class="field">
+              <label for="itch_or_pain">Itch or pain</label>
+              <input id="itch_or_pain" name="itch_or_pain" placeholder="mild itch / painful / no itch" />
+            </div>
+            <div class="field">
+              <label for="spread">Spreading?</label>
+              <select id="spread" name="spread">
+                <option value="">Not specified</option>
+                <option value="no">No</option>
+                <option value="yes">Yes, spreading</option>
+                <option value="localized">Localized only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="changes_in_shape_or_color">Shape / colour change</label>
+              <select id="changes_in_shape_or_color" name="changes_in_shape_or_color">
+                <option value="">Not specified</option>
+                <option value="no">No change</option>
+                <option value="yes">Changing shape / colour / size</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fever">Fever?</label>
+              <select id="fever" name="fever">
+                <option value="">Not specified</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bleeding">Bleeding?</label>
+              <select id="bleeding" name="bleeding">
+                <option value="">Not specified</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="current_medications">Current medications</label>
+              <input id="current_medications" name="current_medications" placeholder="none / emollients / ..." />
+            </div>
+            <div class="field">
+              <label for="allergies">Allergies</label>
+              <input id="allergies" name="allergies" placeholder="none / nickel / detergent / ..." />
+            </div>
+            <div class="field">
+              <label for="age">Age <span class="muted">(optional)</span></label>
+              <input id="age" name="age" type="number" min="0" max="120" placeholder="34" />
+            </div>
+            <div class="field">
+              <label for="disease_hint">Suspected condition <span class="muted">(optional)</span></label>
+              <input id="disease_hint" name="disease_hint" placeholder="e.g. contact dermatitis" />
+            </div>
+          </div>
+
+          <fieldset class="field field-wide location-card">
+            <legend>Location <span class="muted">(for nearest doctor)</span></legend>
+            <div class="field-grid">
+              <div class="field field-wide">
+                <label for="city">City</label>
+                <input id="city" name="city" placeholder="Cairo" />
+              </div>
+              <div class="field">
+                <label for="latitude">Latitude</label>
+                <input id="latitude" name="latitude" type="number" step="any" placeholder="30.0444" />
+              </div>
+              <div class="field">
+                <label for="longitude">Longitude</label>
+                <input id="longitude" name="longitude" type="number" step="any" placeholder="31.2357" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="locateBtn">📍 Use my location</button>
+          </fieldset>
+
+          <div class="field field-wide consent-card">
+            <label class="checkbox">
+              <input type="checkbox" id="consent" name="consent" />
+              <span>
+                <strong data-i18n="consentLabel">Consent</strong>
+                <span data-i18n="consentText">
+                  I agree to upload my skin photo for analysis and to store a text-only Care Summary case.
+                  Images are not persisted; results are stored only with this consent. I can request deletion.
+                </span>
+              </span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+              <span class="spinner" hidden id="submitSpinner"></span>
+              Analyze
+            </button>
+            <button type="reset" class="btn btn-ghost">Clear</button>
+          </div>
+          <p class="form-note">No real patient images on shared deployments. Not a diagnosis or prescription.</p>
+        </form>
+
+        <aside class="card side-card">
+          <h3>What you'll get</h3>
+          <ul class="checklist">
+            <li>Top-3 <strong>possible</strong> conditions + confidence</li>
+            <li>Confidence below threshold → “Not sure, please see a doctor”</li>
+            <li>Urgency + why a red flag raised it</li>
+            <li>Image-quality check · retake request</li>
+            <li>Cited educational info (causes · symptoms · treatment · prevention)</li>
+            <li>Required specialty + 3 nearest doctors + map links</li>
+            <li>Doctor-recorded treatments <em>only</em>, with source</li>
+            <li>Emergency warnings per condition</li>
+            <li>Printable Care Summary PDF</li>
+          </ul>
+          <div class="mini-panel">
+            <h4>Red flags are code, not AI opinion</h4>
+            <p>Bleeding · rapidly changing lesion · new changing pigmented spot · non-healing sore ·
+              fever + spreading rash · spreading infection · swelling · eye involvement ·
+              breathing difficulty · widespread rash. Any flag raises urgency - never lowers it.</p>
+          </div>
+          <div class="mini-panel mini-panel-accent">
+            <h4>All 16 canonical conditions + broader skin scope</h4>
+            <p>Melanoma · BCC · SCC · actinic keratosis · melanocytic nevus · contact dermatitis ·
+              atopic dermatitis · eczema · scabies · tinea · seborrheic · vascular · dermatofibroma ·
+              keratosis-like · … plus any other skin-disease question. Conditions without verified
+              licensed sources return honest “no evidence.”</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="results" hidden>
+      <div class="section-heading">
+        <span class="kicker">Results</span>
+        <h2 id="resultsTitle">Your preliminary triage</h2>
+        <p>Possible conditions - not confirmed. Review with a qualified clinician.</p>
+      </div>
+
+      <div id="emergencyBanner" class="emergency-banner" hidden>
+        🚨 <strong>Go to the nearest emergency department now.</strong>
+      </div>
+
+      <div id="resultsContent"></div>
+
+      <div class="results-actions" id="resultsActions">
+        <button class="btn btn-primary" id="downloadReportBtn" hidden>📄 Download Care Summary (PDF)</button>
+        <button class="btn btn-secondary" id="printBtn">🖨️ Print</button>
+        <button class="btn btn-ghost" id="followupToggleBtn" hidden>🔁 Compare follow-up photo / symptoms</button>
+      </div>
+
+      <div class="card form-card" id="followupCard" hidden>
+        <h3>Follow-up comparison</h3>
+        <p class="muted">Compare a new photo + symptoms with your previous case. Not clinical progression.</p>
+        <form id="followup-form">
+          <div class="field">
+            <label for="followupImage">New photo (optional)</label>
+            <input type="file" id="followupImage" accept="image/jpeg,image/png,image/jpg" />
+          </div>
+          <div class="field">
+            <label for="followupSymptoms">What changed?</label>
+            <textarea id="followupSymptoms" rows="3" placeholder="What changed since last check?"></textarea>
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" id="followupConsent" />
+            <span>I consent to upload this image.</span>
+          </label>
+          <button type="submit" class="btn btn-primary">Compare</button>
+        </form>
+        <div id="followupResult"></div>
+      </div>
+    </section>
+
+    <section class="section" id="guidelines">
+      <div class="section-heading">
+        <span class="kicker">Cited evidence</span>
+        <h2>Ask any skin-disease question</h2>
+        <p>Scope-checked · retrieval filtered per condition · answers only from retrieved sources · safety-checked.</p>
+      </div>
+      <div class="layout-2">
+        <form id="chat-form" class="card form-card" novalidate>
+          <div class="field field-wide">
+            <label for="chatQuestion">Question</label>
+            <textarea id="chatQuestion" rows="4"
+              placeholder="e.g. What triggers contact dermatitis? Red flags for melanoma? How is scabies treated? ..."></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="chatImage">Optional image (JPG · JPEG · PNG)</label>
+            <input type="file" id="chatImage" accept="image/jpeg,image/png,image/jpg" />
+          </div>
+          <label class="checkbox">
+            <input type="checkbox" id="chatConsent" />
+            <span>I consent to upload this image; it is processed transiently and not persisted.</span>
+          </label>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="chatSubmitBtn">
+              <span class="spinner" hidden id="chatSpinner"></span>
+              Retrieve evidence + answer
+            </button>
+          </div>
+        </form>
+        <div class="card" id="chatResults">
+          <div class="empty-state">
+            <span class="empty-icon" aria-hidden="true">📚</span>
+            <p>Ask a question to see retrieved citations, a grounded answer, and safety review.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section conditions-section" id="conditions">
+      <div class="section-heading">
+        <span class="kicker">Scope</span>
+        <h2>All skin diseases - not just eczema</h2>
+        <p>Canonical conditions from Derma-Assistant-main; broader skin questions are in scope;
+          sourced evidence appears when licensed documents are indexed.</p>
+      </div>
+      <div class="chip-cloud" id="conditionChips">
+        <span>Actinic Keratosis</span><span>Actinic Keratoses and Intraepithelial Carcinoma</span>
+        <span>Atopic Dermatitis</span><span>Basal Cell Carcinoma</span><span>Benign Keratosis-like Lesion</span>
+        <span>Contact Dermatitis</span><span>Dermatofibroma</span><span>Eczema</span>
+        <span>Melanocytic Nevus</span><span>Melanoma</span><span>Scabies</span>
+        <span>Seborrheic Dermatitis</span><span>Seborrheic Keratosis</span><span>Squamous Cell Carcinoma</span>
+        <span>Tinea Corporis</span><span>Vascular Lesion</span>
+        <span>Acne</span><span>Psoriasis</span><span>Vitiligo</span><span>Alopecia</span><span>Rosacea</span>
+        <span>Tinea</span><span>Hives</span><span>Cellulitis</span><span>Impetigo</span><span>Scabies</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand"><span class="brand-mark">🩺</span> Derma Assistant</div>
+    <p class="muted">
+      Automated triage report; not a diagnosis or prescription; does not replace a doctor's
+      examination. No drug name or dose appears unless it comes from verified recorded
+      doctor data or a cited document. In an emergency, seek immediate help.
+    </p>
+    <p class="muted small">FastAPI + web UI · Derma Assistant · all skin diseases</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/assets/i18n-ar.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

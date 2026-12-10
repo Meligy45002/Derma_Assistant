@@ -1,0 +1,152 @@
+# Technology inventory - Derma Assistant
+
+Complete inventory generated from the current project. **Core shipped** vs **optional scaffolding** vs **development** vs **not used** are distinguished; transitive packages are not silently represented as application features.
+
+## Direct `requirements.txt`
+
+- `﻿pdfplumber>=0.11,<1`
+- `pypdf>=5,<7`
+- `pytest>=8,<9`
+- `groq>=0.30,<1`
+- `python-dotenv>=1,<2`
+- `Pillow>=11,<13`
+- `google-genai`
+- `fastapi>=0.115,<1`
+- `uvicorn[standard]>=0.30,<1`
+- `python-multipart>=0.0.9,<1`
+- `requests>=2.32,<3`
+- `timm>=1.0,<2`
+- `numpy>=1.26,<3`
+- `scikit-learn>=1.4,<2`
+- `torch>=2.2,<3`
+- `torchvision>=0.17,<1`
+- `pydantic>=2.7,<3`
+- `argostranslate>=1.9,<2`
+- `reportlab>=4,<6`
+- `python-pptx>=1.0,<2`
+- `arabic-reshaper>=3,<4`
+- `python-bidi>=0.4,<1`
+
+## Full currently-installed virtualenv (`pip list --format=freeze`)
+
+- `altair==6.3.0`
+- `annotated-doc==0.0.7`
+- `annotated-types==0.8.0`
+- `anyio==4.16.0`
+- `arabic-reshaper==3.1.0`
+- `argostranslate==1.11.0`
+- `attrs==26.1.0`
+- `blis==1.3.4`
+- `catalogue==2.0.10`
+- `certifi==2026.11.20`
+- `cffi==2.1.1`
+- `charset-normalizer==3.5.3`
+- `click==8.5.1`
+- `cloudpathlib==0.26.0`
+- `cloudpickle==3.1.3`
+- `colorama==0.4.6`
+- `confection==1.3.4`
+- `cryptography==51.0.1`
+- `ctranslate2==4.9.2`
+- `cymem==2.0.16`
+- `distro==1.9.0`
+- `emoji==2.16.0`
+- `fastapi==0.165.2`
+- `filelock==4.3.3`
+- `flatbuffers==25.12.19`
+- `fsspec==2026.9.0`
+- `google-auth==2.63.3`
+- `google-genai==3.7.0`
+- `groq==1.7.0`
+- `h11==0.16.0`
+- `httpcore==1.0.9`
+- `httpcore2==2.18.0`
+- `httpx==0.29.0`
+- `httpx2==2.18.0`
+- `idna==3.21`
+- `iniconfig==2.3.1`
+- `itsdangerous==2.2.0`
+- `Jinja2==3.1.6`
+- `joblib==1.6.0`
+- `jsonschema==4.26.0`
+- `jsonschema-specifications==2025.9.1`
+- `lxml==6.2.1`
+- `markdown-it-py==4.3.0`
+- `MarkupSafe==3.0.4`
+- `mdurl==0.1.2`
+- `minisbd==0.9.5`
+- `mpmath==1.3.0`
+- `murmurhash==1.0.16`
+- `narwhals==2.30.0`
+- `networkx==3.7`
+- `numpy==2.5.5`
+- `onnxruntime==1.32.0`
+- `opentelemetry-api==1.46.1`
+- `packaging==26.4`
+- `pandas==3.1.2`
+- `pdfminer.six==20260107`
+- `pdfplumber==0.11.11`
+- `pillow==13.0.0`
+- `pip==24.2`
+- `pluggy==1.7.0`
+- `preshed==3.0.16`
+- `protobuf==7.36.2`
+- `pyarrow==26.0.1`
+- `pyasn1==0.6.5`
+- `pyasn1_modules==0.4.2`
+- `pycparser==3.12`
+- `pydantic==2.14.4`
+- `pydantic_core==2.50.5`
+- `pydeck==0.9.3`
+- `Pygments==2.21.0`
+- `pypdf==6.21.4`
+- `pypdfium2==5.15.2`
+- `pytest==8.4.2`
+- `python-bidi==0.6.12`
+- `python-dateutil==4.0.0`
+- `python-dotenv==1.2.4`
+- `python-multipart==0.0.34`
+- `python-pptx==1.0.2`
+- `PyYAML==6.0.4`
+- `referencing==0.37.0`
+- `regex==2026.12.6`
+- `reportlab==5.1.3`
+- `requests==2.34.2`
+- `rich==15.0.0`
+- `rpds-py==2026.9.1`
+- `sacremoses==0.1.1`
+- `sentencepiece==0.2.3`
+- `setuptools==84.2.1`
+- `shellingham==1.5.4`
+- `smart_open==10.0.3`
+- `sniffio==1.3.1`
+- `spacy==3.8.18`
+- `spacy-legacy==3.0.12`
+- `spacy-loggers==1.0.5`
+- `srsly==2.5.6`
+- `stanza==1.10.1`
+- `starlette==1.10.0`
+- `streamlit==1.68.0`
+- `sympy==1.14.0`
+- `tenacity==9.1.4`
+- `thinc==8.3.14`
+- `torch==2.15.0`
+- `tqdm==4.70.1`
+- `truststore==0.10.5`
+- `typer==0.29.3`
+- `typing_extensions==4.16.0`
+- `typing-inspection==0.4.5`
+- `tzdata==2026.6`
+- `urllib3==2.8.0`
+- `uvicorn==0.55.0`
+- `wasabi==1.1.3`
+- `watchdog==7.1.1`
+- `weasel==1.0.1`
+- `websockets==17.4`
+- `wrapt==2.5.2`
+- `xlsxwriter==3.3.5`
+
+## Presentation build
+
+- `python-pptx` (added to project requirements)
+- Source template: attached `Derma Assistant - Graduation Presentation.pptx`; original slides replaced; theme preserved

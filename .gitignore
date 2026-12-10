@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+tmp/
+.env
+.env.*
+!.env.example
+.DS_Store
+outputs/*.log
+outputs/*-wal
+outputs/*-shm
+*.pt
+*.pth
+# Generated Care Summary / report PDFs
+outputs/reports/
+outputs/reports/**
+# Consent-gated patient data - never commit
+data/images/**/*.jpg
+data/images/**/*.jpeg
+data/images/**/*.png
+data/images/**/*.bmp
+data/images/**/*.webp
